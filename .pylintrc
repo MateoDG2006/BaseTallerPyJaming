@@ -1,0 +1,6 @@
+[TYPECHECK]
+# pygame exposes many attributes from compiled extensions, which Pylint
+# cannot always infer statically.
+ignored-modules=pygame
+extension-pkg-allow-list=pygame
+generated-members=pygame.*
