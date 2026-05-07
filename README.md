@@ -1,3 +1,5 @@
+
+```text
 ░█████████                 ░█████                            ░██                      
 ░██     ░██                  ░██                                                      
 ░██     ░██ ░██    ░██       ░██   ░██████   ░█████████████  ░██░████████   ░████████ 
@@ -8,7 +10,7 @@
                    ░██                                                            ░██ 
              ░███████                                                       ░███████  
                                                                                       
-
+```
              Taller de Desarrollo de Videojuegos con Python + Pygame
 
 Proyecto base del taller **PyJaming**: una experiencia hands-on para construir un videojuego 2D desde cero usando **Python** y **Pygame**.
