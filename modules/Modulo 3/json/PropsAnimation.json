@@ -1,0 +1,14 @@
+{
+    "chest_animations": [
+        {
+            "name": "open",
+            "sheet": "resources/dungeon_assets/items and trap_animation/chest/chest_open.png",
+            "frames_per_strip": 4
+        },
+        {
+            "name": "closed",
+            "sheet": "resources/dungeon_assets/items and trap_animation/chest/chest_closed.png",
+            "frames_per_strip": 4
+        }
+    ]
+}
