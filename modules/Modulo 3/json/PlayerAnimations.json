@@ -1,0 +1,32 @@
+[
+{
+    "name": "idle",
+    "sheet": "resources/soldier_resources_sprites/Characters(100x100)/Soldier/Soldier/Soldier/Soldier-Idle.png",
+    "frames_per_strip": 6
+},
+{
+    "name": "attack",
+    "sheet": "resources/soldier_resources_sprites/Characters(100x100)/Soldier/Soldier/Soldier/Soldier-Attack.png",
+    "frames_per_strip": 8
+},
+{
+    "name": "death",
+    "sheet": "resources/soldier_resources_sprites/Characters(100x100)/Soldier/Soldier/Soldier/Soldier-Death.png",
+    "frames_per_strip": 8
+},
+{
+    "name": "hit",
+    "sheet": "resources/soldier_resources_sprites/Characters(100x100)/Soldier/Soldier/Soldier/Soldier-Hit.png",
+    "frames_per_strip": 8
+},
+{
+    "name": "jump",
+    "sheet": "resources/soldier_resources_sprites/Characters(100x100)/Soldier/Soldier/Soldier/Soldier-Jump.png",
+    "frames_per_strip": 8
+},
+{
+    "name": "walk",
+    "sheet": "resources/soldier_resources_sprites/Characters(100x100)/Soldier/Soldier/Soldier/Soldier-Walk.png",
+    "frames_per_strip": 8
+}
+]

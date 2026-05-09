@@ -1,0 +1,12 @@
+class InteractionTypes:
+    OPEN = "open"
+    CLOSE = "close"
+    INTERACT = "interact"
+    PICKUP = "pickup"
+    USE = "use"
+    TALK = "talk"
+    LOOK = "look"
+    LISTEN = "listen"
+    SMELL = "smell"
+    FEEL = "feel"
+    TASTE = "taste"
