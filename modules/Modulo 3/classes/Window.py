@@ -63,6 +63,7 @@ class MyWindow(BaseWindow):
         self.window.fill((0, 0, 0))
         self.chest.draw(self.window)
         self.player.draw(self.window)
+        self.input_controller.draw_collision_debug_overlay(self.window, self.player, self.chest)
 
     def run(self):
         while self.running:

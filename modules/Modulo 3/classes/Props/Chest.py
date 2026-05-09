@@ -1,19 +1,42 @@
-from classes.Animations import ChestAnimations
-from classes.Controls import InputSnapshot
+from collections.abc import Callable
+
 import pygame
 
-class ChestInteraction:
-    def __init__(self, chest):
-        self.chest = chest
-        self.is_interacting = False
-        self.is_open = False
+from classes.Animations import ChestAnimations
+from classes.Interactions import BaseInteraction
+from constants.InteractionTypes import InteractionTypes
 
-    def interact(self):
-        self.is_interacting = True
-        self.is_open = not self.is_open
-        self.chest.is_open = self.is_open
-        self.chest.current_animation = "open" if self.is_open else "closed"
+
+class ChestInteraction(BaseInteraction):
+    def __init__(self, chest: "Chest"):
+        super().__init__()
+        self.chest = chest
+
+    def interaction_handlers(self) -> dict[str, Callable[[], None]]:
+        return {
+            InteractionTypes.OPEN: self.open,
+            InteractionTypes.CLOSE: self.close,
+            InteractionTypes.INTERACT: self.use_default,
+        }
+
+    def open(self):
+        self.chest.is_open = True
+        self.chest.current_animation = "open"
+        self.interaction_data = {"is_open": True}
+
+    def close(self):
+        self.chest.is_open = False
+        self.chest.current_animation = "closed"
+        self.interaction_data = {"is_open": False}
+
+    def use_default(self):
+        """Acción por defecto (p. ej. tecla E): alternar cofre."""
+        if self.chest.is_open:
+            self.close()
+        else:
+            self.open()
         print("Interactuando con un cofre...")
+
 
 class Chest:
     def __init__(self, x, y, width, height):
@@ -28,14 +51,8 @@ class Chest:
         self.is_interacting = False
         self.rect = pygame.Rect(self.x, self.y, self.width, self.height)
 
-    def update(self, interactions: InputSnapshot | None = None):
-        scale = getattr(self.animations, "_scale", 1)
-        vw = self.width * scale
-        vh = self.height * scale
-        cx = self.x + self.width // 2
-        cy = self.y + self.height // 2
-        self.rect = pygame.Rect(0, 0, vw, vh)
-        self.rect.center = (cx, cy)
+    def update(self, interactions=None):
+        self.rect = pygame.Rect(self.x, self.y, self.width, self.height)
         self.interaction.is_interacting = False
         if self.animations:
             self.animations.update(self.current_animation)

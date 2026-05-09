@@ -103,13 +103,9 @@ class PlayerAnimations:
         frame = anim.animation_frames[anim.current_frame]
         if direction == -1:
             frame = pygame.transform.flip(frame, True, False)
-        # Tamano en pantalla del frame (igual que en BaseAnimation al escalar).
-        vw = self._width * self._scale
-        vh = self._height * self._scale
-        # Pies en la base del MISMO rectangulo que ocupa el sprite escalado.
-        # Si aqui usaras solo _width/_height logicos, al subir scale el centro inferior
-        # queda mal y el personaje se corre hacia un lado (como una esquina).
-        dest = frame.get_rect(midbottom=(x + vw // 2, y + vh))
+        cx = x + self._width // 2
+        cy = y + self._height // 2
+        dest = frame.get_rect(center=(cx, cy))
         window.blit(frame, dest)
         return True
 

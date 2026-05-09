@@ -2,24 +2,8 @@ from dataclasses import dataclass, field
 
 import pygame
 
-
-@dataclass(frozen=True)
-class InputConfig:
-    """Default keyboard/mouse bindings for gameplay interactions."""
-
-    move_up: int = pygame.K_w
-    move_down: int = pygame.K_s
-    move_left: int = pygame.K_a
-    move_right: int = pygame.K_d
-    jump: int = pygame.K_SPACE
-    attack: int = pygame.K_f
-    interact: int = pygame.K_e
-    dash: int = pygame.K_LSHIFT
-    pause: int = pygame.K_ESCAPE
-    open_inventory: int = pygame.K_i
-
-    mouse_attack: int = 1  # Left click
-    mouse_secondary: int = 3  # Right click
+from classes.DebugMode import CollisionDebugMode
+from constants.PlayerInteractionControls import InputConfig
 
 
 @dataclass
@@ -57,8 +41,9 @@ class InteractionContext:
 class InputController:
     """Centralized reader for keyboard/mouse interactions."""
 
-    def __init__(self, config: InputConfig | None = None):
+    def __init__(self, config: InputConfig | None = None, collision_debug: CollisionDebugMode | None = None):
         self.config = config or InputConfig()
+        self.collision_debug = collision_debug or CollisionDebugMode()
 
     def read(self, events: list[pygame.event.Event]) -> InputSnapshot:
         keys = pygame.key.get_pressed()
@@ -72,7 +57,9 @@ class InputController:
             if event.type == pygame.QUIT:
                 snapshot.quit_requested = True
             elif event.type == pygame.KEYDOWN:
-                if event.key == self.config.pause:
+                if event.key == self.config.toggle_collision_debug:
+                    self.collision_debug.toggle()
+                elif event.key == self.config.pause:
                     snapshot.pause_pressed = True
                 elif event.key == self.config.jump:
                     snapshot.jump_pressed = True
@@ -95,6 +82,9 @@ class InputController:
 
     def movement_delta(self, snapshot: InputSnapshot, speed: int) -> tuple[int, int]:
         return snapshot.horizontal * speed, snapshot.vertical * speed
+
+    def draw_collision_debug_overlay(self, surface: pygame.Surface, *objects) -> None:
+        self.collision_debug.draw_overlay(surface, *objects)
 
 
 class MouseController:

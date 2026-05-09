@@ -2,6 +2,7 @@
 import pygame
 from classes.Animations import PlayerAnimations
 from classes.Controls import InputSnapshot, MouseController
+from constants.InteractionTypes import InteractionTypes
 
 
 class Player:
@@ -78,7 +79,7 @@ class Player:
             mouse_pos = interactions.mouse_pos
 
         if interact_pressed and self.mouse_controller.is_cursor_over_target(target, mouse_pos):
-            target.interaction.interact()
+            target.interaction.interact(InteractionTypes.INTERACT)
 
         return target.interaction.is_interacting
 
