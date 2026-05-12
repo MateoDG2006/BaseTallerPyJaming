@@ -46,19 +46,27 @@ class MyWindow(BaseWindow):
         # Posicion inicial del jugador
         self.x = 100
         self.y = 100
+        self.speed = 3
     
     # Metodo para actualizar el estado del juego
     def update(self):
         # Actualizar la posicion del jugador
         keys = pygame.key.get_pressed()
         if keys[pygame.K_w]: # W - Arriba
-            self.y -= 1
+            self.y -= self.speed
         if keys[pygame.K_s]: # S - Abajo
-            self.y += 1
+            self.y += self.speed
         if keys[pygame.K_a]: # A - Izquierda
-            self.x -= 1
+            self.x -= self.speed
         if keys[pygame.K_d]: # D - Derecha
-            self.x += 1
+            self.x += self.speed
+        
+        if keys[pygame.K_PLUS]:
+            print("Speed +1")
+            self.speed += 1
+        if keys[pygame.K_MINUS]:
+            print("Speed -1")
+            self.speed -= 1
     
     # Metodo para dibujar el juego
     def draw(self):
@@ -81,3 +89,4 @@ pygame.init()
 
 my_window = MyWindow()
 my_window.run()
+pygame.quit()
