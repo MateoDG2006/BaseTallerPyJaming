@@ -1,0 +1,109 @@
+{
+    "chest_animations": [
+        {
+            "name": "open",
+            "sheet": "resources/dungeon_assets/items and trap_animation/chest/chest_open.png",
+            "frames_per_strip": 4
+        },
+        {
+            "name": "closed",
+            "sheet": "resources/dungeon_assets/items and trap_animation/chest/chest_closed.png",
+            "frames_per_strip": 4
+        }
+    ],
+    "walls_animations": [
+        {
+            "name": "wall_top_plain",
+            "sheet": "resources/dungeon_assets/character and tileset/Dungeon_Tileset.png",
+            "tile_size": 16,
+            "tile_col": 1,
+            "tile_row": 0
+        },
+        {
+            "name": "wall_top_cracked",
+            "sheet": "resources/dungeon_assets/character and tileset/Dungeon_Tileset.png",
+            "tile_size": 16,
+            "tile_col": 2,
+            "tile_row": 0
+        },
+        {
+            "name": "wall_bottom_plain",
+            "sheet": "resources/dungeon_assets/character and tileset/Dungeon_Tileset.png",
+            "tile_size": 16,
+            "tile_col": 1,
+            "tile_row": 4
+        },
+        {
+            "name": "wall_bottom_cracked",
+            "sheet": "resources/dungeon_assets/character and tileset/Dungeon_Tileset.png",
+            "tile_size": 16,
+            "tile_col": 2,
+            "tile_row": 4
+        },
+        {
+            "name": "corner_topL",
+            "sheet": "resources/dungeon_assets/character and tileset/Dungeon_Tileset.png",
+            "tile_size": 16,
+            "tile_col": 0,
+            "tile_row": 0
+        },
+        {
+            "name": "corner_topR",
+            "sheet": "resources/dungeon_assets/character and tileset/Dungeon_Tileset.png",
+            "tile_size": 16,
+            "tile_col": 4,
+            "tile_row": 0
+        },
+        {
+            "name": "corner_botL",
+            "sheet": "resources/dungeon_assets/character and tileset/Dungeon_Tileset.png",
+            "tile_size": 16,
+            "tile_col": 0,
+            "tile_row": 4
+        },
+        {
+            "name": "corner_botR",
+            "sheet": "resources/dungeon_assets/character and tileset/Dungeon_Tileset.png",
+            "tile_size": 16,
+            "tile_col": 4,
+            "tile_row": 4
+        },
+        {
+            "name": "wall_side_l",
+            "sheet": "resources/dungeon_assets/character and tileset/Dungeon_Tileset.png",
+            "tile_size": 16,
+            "tile_col": 0,
+            "tile_row": 1
+        },
+        {
+            "name": "wall_side_r",
+            "sheet": "resources/dungeon_assets/character and tileset/Dungeon_Tileset.png",
+            "tile_size": 16,
+            "tile_col": 4,
+            "tile_row": 1
+        }
+    ],
+    "floor_animations": [
+        {
+            "name": "floor_plain",
+            "sheet": "resources/dungeon_assets/character and tileset/Dungeon_Tileset.png",
+            "tile_size": 16,
+            "tile_col": 0,
+            "tile_row": 7
+        },
+        {
+            "name": "floor_cracked",
+            "sheet": "resources/dungeon_assets/character and tileset/Dungeon_Tileset.png",
+            "tile_size": 16,
+            "tile_col": 1,
+            "tile_row": 7
+        },
+        {
+            "name": "floor_debris",
+            "sheet": "resources/dungeon_assets/character and tileset/Dungeon_Tileset.png",
+            "tile_size": 16,
+            "tile_col": 2,
+            "tile_row": 7
+        }
+    ]
+}

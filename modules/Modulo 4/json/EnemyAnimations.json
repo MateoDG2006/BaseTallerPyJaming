@@ -1,0 +1,20 @@
+[
+  {
+    "name": "idle",
+    "sheet": "resources/more_enemys/enemies-skeleton2_idle.png",
+    "frames_per_strip": 6,
+    "loop": true
+  },
+  {
+    "name": "hit",
+    "sheet": "resources/more_enemys/enemies-skeleton2_take_damage.png",
+    "frames_per_strip": 5,
+    "loop": false
+  },
+  {
+    "name": "death",
+    "sheet": "resources/more_enemys/enemies-skeleton2_death.png",
+    "frames_per_strip": 15,
+    "loop": false
+  }
+]
